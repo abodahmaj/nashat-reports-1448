@@ -544,12 +544,15 @@
           <button type="button" class="chip" data-status="in_progress" aria-pressed="false">⏳ قيد التنفيذ</button>
         </div>
         <div class="search-box">
+          <select class="select" id="teacher-filter" aria-label="تصفية حسب المعلم">
+            <option value="all">كل المعلمين</option>
+          </select>
           <select class="select" id="stage-filter" aria-label="تصفية حسب المرحلة">
             <option value="all">كل المراحل</option>
             <option value="ابتدائي">المرحلة الابتدائية</option>
             <option value="متوسط">المرحلة المتوسطة</option>
           </select>
-          <input type="search" class="input" id="search-input" placeholder="ابحث باسم المعلم أو البرنامج..." aria-label="بحث" />
+          <input type="search" class="input" id="search-input" placeholder="ابحث باسم البرنامج أو الصف..." aria-label="بحث" />
           <button type="button" class="btn" id="export-csv">تصدير CSV</button>
           <button type="button" class="btn btn-primary" onclick="window.print()">طباعة</button>
         </div>
@@ -637,7 +640,7 @@
       { teacher: "إبراهيم جمعان", track: "نسبة 10%", program: "مهاراتي الكشفية", grade: "ثاني متوسط", stage: "متوسط", weeks: "الأسبوع 15 – 17", status: "in_progress", note: "بدأ التنفيذ في الأسبوع 15" }
     ];
 
-    const state = { tab: 'all', status: 'all', stage: 'all', query: '' };
+    const state = { tab: 'all', status: 'all', teacher: 'all', stage: 'all', query: '' };
 
     const STATUS_META = {
       available: { label: '✅ متوفر', cls: 'badge-ok' },
@@ -685,11 +688,23 @@
       `;
     }
 
+    function populateTeacherFilter() {
+      const select = document.getElementById('teacher-filter');
+      const teachers = [...new Set(RECORDS.map(r => r.teacher))].sort((a, b) => a.localeCompare(b, 'ar'));
+      teachers.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        select.appendChild(opt);
+      });
+    }
+
     function filteredRecords() {
       return RECORDS.filter(r => {
         if (state.tab === 'official' && r.track !== 'حصة رسمية') return false;
         if (state.tab === 'ten' && r.track !== 'نسبة 10%') return false;
         if (state.status !== 'all' && r.status !== state.status) return false;
+        if (state.teacher !== 'all' && r.teacher !== state.teacher) return false;
         if (state.stage !== 'all' && !r.stage.includes(state.stage)) return false;
         if (state.query) {
           const q = state.query.trim();
@@ -823,6 +838,11 @@
       });
     });
 
+    document.getElementById('teacher-filter').addEventListener('change', e => {
+      state.teacher = e.target.value;
+      renderTable();
+    });
+
     document.getElementById('stage-filter').addEventListener('change', e => {
       state.stage = e.target.value;
       renderTable();
@@ -848,6 +868,7 @@
       showToast('تم تصدير ملف CSV بنجاح');
     });
 
+    populateTeacherFilter();
     renderKPIs();
     renderTable();
     renderTeachers();
