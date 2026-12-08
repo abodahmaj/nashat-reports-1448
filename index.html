@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة متابعة تقارير النشاط الطلابي | مجمع الثقافة التعليمي 1448هـ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-alt: #f8faf9;
+      --primary: #0b5d4e;
+      --primary-dark: #074237;
+      --primary-soft: #e6f2ef;
+      --accent: #c59b27;
+      --text: #182421;
+      --muted: #5a6b66;
+      --border: #dce5e2;
+      --ok: #157347;
+      --ok-bg: #e7f6ee;
+      --miss: #b42318;
+      --miss-bg: #fef0ee;
+      --prog: #0c63e4;
+      --prog-bg: #eaf2ff;
+      --shadow: 0 6px 20px rgba(11, 93, 78, 0.07);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+    }
+
+    .hero-meta {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .week-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .kpi-label { font-size: 0.88rem; color: var(--muted); font-weight: 500; }
+    .kpi-value { font-size: 1.85rem; font-weight: 800; line-height: 1.1; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .kpi-ok .kpi-value { color: var(--ok); }
+    .kpi-miss .kpi-value { color: var(--miss); }
+    .kpi-prog .kpi-value { color: var(--prog); }
+
+    /* Progress & Breakdown */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-card h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #e9efec;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 0.4rem 0 0.55rem;
+    }
+
+    .bar-seg-ok { background: var(--ok); }
+    .bar-seg-miss { background: var(--miss); }
+    .bar-seg-prog { background: var(--prog); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-inline-end: 0.35rem;
+    }
+
+    /* Tabs (Modern Web Guidance compliant) */
+    .tabs-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding-inline: 0.5rem;
+      gap: 0.25rem;
+    }
+
+    .tablist button[role="tab"],
+    .tablist button {
+      position: relative;
+      flex: none;
+      background: transparent;
+      border: 0;
+      padding: 0.9rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tablist button[aria-selected="true"] {
+      color: var(--primary);
+    }
+
+    .tablist button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0.6rem 0;
+      border-block-end: 3px solid var(--primary);
+    }
+
+    /* Filters toolbar */
+    .toolbar {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .input, .select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.48rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Responsive Table (Modern Web Guidance) */
+    .panel-inner {
+      padding: 0 1.15rem 1.25rem;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(620px, 75vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+      --label-1: "المعلم";
+      --label-2: "المسار";
+      --label-3: "البرنامج";
+      --label-4: "الصف / المرحلة";
+      --label-5: "فترة التنفيذ";
+      --label-6: "حالة التقرير";
+      --label-7: "الملاحظات والتوثيق";
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--primary-soft);
+    }
+
+    th, td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    thead th {
+      color: var(--primary-dark);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover td,
+    tbody tr:hover th {
+      background: #f6faf8;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-miss { background: var(--miss-bg); color: var(--miss); }
+    .badge-prog { background: var(--prog-bg); color: var(--prog); }
+
+    .track-pill {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #eef3f1;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    @container (width < 660px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        margin: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+        border-bottom: 1px solid var(--border);
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-bottom: 1px solid #eef2f0;
+      }
+
+      td:last-child { border-bottom: 0; }
+
+      td::before {
+        font-weight: 700;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+      td:nth-child(6)::before { content: var(--label-6) ": "; }
+      td:nth-child(7)::before { content: var(--label-7) ": "; }
+    }
+
+    /* Teacher Follow-up Cards */
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .teacher-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .teacher-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .teacher-name { font-weight: 800; font-size: 1rem; color: var(--primary-dark); }
+    .teacher-list { margin: 0; padding-inline-start: 1.1rem; font-size: 0.86rem; }
+    .teacher-list li { margin-bottom: 0.25rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    @media print {
+      .toolbar, .tablist, .btn, footer { display: none !important; }
+      .table-wrapper { max-block-size: none; overflow: visible; border: 0; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>لوحة متابعة تقارير النشاط الطلابي — مجمع الثقافة التعليمي (ابتدائي - متوسط)</h1>
+        <div class="hero-meta">
+          <span>الإدارة العامة للتعليم بمنطقة عسير – محافظة رجال ألمع</span>
+          <span>مدير المدرسة: يحيى علي آل دحان</span>
+          <span>رائد النشاط: علي يحيى هادي آل جبريل</span>
+        </div>
+      </div>
+      <div class="week-badge">الأسبوع الخامس عشر • 1448هـ</div>
+    </header>
+
+    <section class="kpi-grid" aria-label="الإحصائيات العامة">
+      <article class="kpi-card">
+        <span class="kpi-label">إجمالي البرامج المرصودة</span>
+        <span class="kpi-value" id="kpi-total">0</span>
+        <span class="kpi-sub" id="kpi-total-sub"></span>
+      </article>
+      <article class="kpi-card kpi-ok">
+        <span class="kpi-label">تقارير متوفرة ومكتملة</span>
+        <span class="kpi-value" id="kpi-ok">0</span>
+        <span class="kpi-sub" id="kpi-ok-sub"></span>
+      </article>
+      <article class="kpi-card kpi-miss">
+        <span class="kpi-label">تقارير متبقية مطلوبة</span>
+        <span class="kpi-value" id="kpi-miss">0</span>
+        <span class="kpi-sub" id="kpi-miss-sub"></span>
+      </article>
+      <article class="kpi-card kpi-prog">
+        <span class="kpi-label">برامج قيد التنفيذ حالياً</span>
+        <span class="kpi-value" id="kpi-prog">0</span>
+        <span class="kpi-sub">تنتهي في الأسبوع 17</span>
+      </article>
+    </section>
+
+    <section class="summary-strip" aria-label="ملخص الإنجاز حسب المسار">
+      <div class="panel-card">
+        <h2>نسبة توفر تقارير معلمي النشاط (الحصة الرسمية)</h2>
+        <div class="bar-track" id="bar-official"></div>
+        <div class="legend" id="legend-official"></div>
+      </div>
+      <div class="panel-card">
+        <h2>نسبة توفر تقارير نسبة الـ 10% (المواد المستهدفة)</h2>
+        <div class="bar-track" id="bar-ten"></div>
+        <div class="legend" id="legend-ten"></div>
+      </div>
+    </section>
+
+    <main class="tabs-shell">
+      <div class="tablist" focusgroup="tablist nomemory" aria-label="أقسام المتابعة">
+        <button type="button" id="tab-all" aria-selected="true" focusgroupstart>جميع البرامج</button>
+        <button type="button" id="tab-official">معلمو النشاط (الحصة الرسمية)</button>
+        <button type="button" id="tab-ten">نسبة الـ 10% (المواد المستهدفة)</button>
+        <button type="button" id="tab-teachers">ملخص المعلمين ورسائل المتابعة</button>
+      </div>
+
+      <div class="toolbar" id="filters-bar">
+        <div class="filter-group" role="group" aria-label="تصفية حسب الحالة">
+          <button type="button" class="chip" data-status="all" aria-pressed="true">الكل</button>
+          <button type="button" class="chip" data-status="available" aria-pressed="false">✅ متوفر</button>
+          <button type="button" class="chip" data-status="missing" aria-pressed="false">❌ متبقي</button>
+          <button type="button" class="chip" data-status="in_progress" aria-pressed="false">⏳ قيد التنفيذ</button>
+        </div>
+        <div class="search-box">
+          <select class="select" id="stage-filter" aria-label="تصفية حسب المرحلة">
+            <option value="all">كل المراحل</option>
+            <option value="ابتدائي">المرحلة الابتدائية</option>
+            <option value="متوسط">المرحلة المتوسطة</option>
+          </select>
+          <input type="search" class="input" id="search-input" placeholder="ابحث باسم المعلم أو البرنامج..." aria-label="بحث" />
+          <button type="button" class="btn" id="export-csv">تصدير CSV</button>
+          <button type="button" class="btn btn-primary" onclick="window.print()">طباعة</button>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-table" aria-labelledby="tab-all" tabindex="0">
+        <div class="panel-inner">
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="جدول حالة تقارير النشاط الطلابي">
+            <table>
+              <thead>
+                <tr>
+                  <th>المعلم</th>
+                  <th>المسار</th>
+                  <th>البرنامج</th>
+                  <th>الصف / المرحلة</th>
+                  <th>فترة التنفيذ</th>
+                  <th>حالة التقرير</th>
+                  <th>الملاحظات والتوثيق</th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-teachers" aria-labelledby="tab-teachers" hidden="until-found">
+        <div class="panel-inner">
+          <div class="teacher-grid" id="teacher-grid"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      تم التحديث وفق خطط النشاط المعتمدة ومجلد تقارير التنفيذ حتى الأسبوع الخامس عشر — العام الدراسي 1448هـ
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+      import('https://esm.sh/@microsoft/focusgroup-polyfill').then(m => m.polyfill()).catch(() => {});
+    }
+
+    const RECORDS = [
+      // معلمو النشاط (الحصة الرسمية)
+      { teacher: "رائد ناصر محمد حديب", track: "حصة رسمية", program: "السيرة النبوية (4 حصص)", grade: "رابع ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 2 – 4", status: "available", note: "مرفوع في مجلد رائد حديب (10%) — يُفضّل نقله لمجلد معلمي النشاط" },
+      { teacher: "حسين عامر أحمد الشهري", track: "حصة رسمية", program: "الخط العربي (4 حصص)", grade: "خامس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 2 – 4", status: "available", note: "بطاقة التنفيذ + شاهد صورة في مجلد الخط العربي-حسين" },
+      { teacher: "حسين عامر أحمد الشهري", track: "حصة رسمية", program: "الخط العربي (4 حصص)", grade: "سادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 2 – 4", status: "missing", note: "لا توجد بطاقة مستقلة للصف السادس" },
+      { teacher: "علي أحمد علي عسيري", track: "حصة رسمية", program: "السيرة النبوية (8 حصص)", grade: "أول متوسط", stage: "متوسط", weeks: "الأسبوع 2 – 9", status: "available", note: "مرفوع في مجلد السيرة النبوية - علي أحمد" },
+      { teacher: "حسن محمد جابر عسيري", track: "حصة رسمية", program: "الرياضات الذهنية (8 حصص)", grade: "ثاني متوسط", stage: "متوسط", weeks: "الأسبوع 2 – 9", status: "available", note: "مرفوع باسم Safari.pdf في مجلد الرياضات الذهنية-حسن" },
+      { teacher: "علي عماش محمد عسيري", track: "حصة رسمية", program: "الكتابة الإبداعية والأدبية (8 حصص)", grade: "ثالث متوسط", stage: "متوسط", weeks: "الأسبوع 2 – 9", status: "missing", note: "مؤشر في السجل الإلكتروني لكن بدون بطاقة/تقرير مرفوع" },
+      { teacher: "رائد ناصر محمد حديب", track: "حصة رسمية", program: "خشبة وحبل (12 حصة)", grade: "رابع ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 6 – 9", status: "available", note: "مرفوع في مجلد خشبة وحبل-رائد" },
+      { teacher: "حسين عامر أحمد الشهري", track: "حصة رسمية", program: "السيرة النبوية (4 حصص)", grade: "خامس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 6 – 8", status: "missing", note: "مؤشر في السجل الإلكتروني لكن بدون بطاقة تنفيذ" },
+      { teacher: "حسين عامر أحمد الشهري", track: "حصة رسمية", program: "السيرة النبوية (4 حصص)", grade: "سادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 6 – 8", status: "missing", note: "مؤشر في السجل الإلكتروني لكن بدون بطاقة تنفيذ" },
+      { teacher: "حسين عامر أحمد الشهري", track: "حصة رسمية", program: "الأزياء السعودية (4 حصص)", grade: "خامس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 9 – 10", status: "available", note: "بطاقة تنفيذ برنامج النشاط الطلابي 1.pdf (في جذر تقارير التنفيذ)" },
+      { teacher: "حسين عامر أحمد الشهري", track: "حصة رسمية", program: "الأزياء السعودية (4 حصص)", grade: "سادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 9 – 10", status: "available", note: "بطاقة تنفيذ برنامج النشاط الطلابي 3.pdf (في جذر تقارير التنفيذ)" },
+      { teacher: "علي أحمد علي عسيري", track: "حصة رسمية", program: "صناع التغيير (3 حصص)", grade: "أول متوسط", stage: "متوسط", weeks: "الأسبوع 10 – 13", status: "missing", note: "مؤشر في السجل الإلكتروني لكن بدون تقرير مرفوع" },
+      { teacher: "رائد ناصر محمد حديب", track: "حصة رسمية", program: "مهارات طموحة (6 حصص)", grade: "رابع ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 10 – 13", status: "missing", note: "مؤشر في السجل الإلكتروني لكن بدون تقرير مرفوع" },
+      { teacher: "حسين عامر أحمد الشهري", track: "حصة رسمية", program: "مهارات طموحة (6 حصص)", grade: "خامس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 11 – 13", status: "available", note: "بطاقة تنفيذ برنامج النشاط الطلابي 2.pdf (في جذر تقارير التنفيذ)" },
+      { teacher: "حسين عامر أحمد الشهري", track: "حصة رسمية", program: "مهارات طموحة (6 حصص)", grade: "سادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 11 – 13", status: "available", note: "بطاقة تنفيذ برنامج النشاط الطلابي.pdf (في جذر تقارير التنفيذ)" },
+      { teacher: "رائد ناصر محمد حديب", track: "حصة رسمية", program: "الإسعافات الأولية (4 حصص)", grade: "رابع ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 14 – 15", status: "missing", note: "ينتهي بنهاية الأسبوع 15 — مطلوب تسليم البطاقة" },
+      { teacher: "حسن محمد جابر عسيري", track: "حصة رسمية", program: "منافسة المهارات الرياضية الجماعية (8 حصص)", grade: "ثاني متوسط", stage: "متوسط", weeks: "الأسبوع 10 – 17", status: "in_progress", note: "مستمر حتى الأسبوع 17" },
+      { teacher: "علي عماش محمد عسيري", track: "حصة رسمية", program: "السيرة النبوية (8 حصص)", grade: "ثالث متوسط", stage: "متوسط", weeks: "الأسبوع 10 – 17", status: "in_progress", note: "مستمر حتى الأسبوع 17" },
+
+      // نسبة الـ 10% (المواد المستهدفة)
+      { teacher: "أحمد ماطر", track: "نسبة 10%", program: "النسك", grade: "خامس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 1 – 3", status: "available", note: "النسك - أحمد ماطر - خامس ابتدائي.pdf + 8 شواهد صور" },
+      { teacher: "أحمد ماطر", track: "نسبة 10%", program: "النسك", grade: "سادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 1 – 3", status: "missing", note: "لا توجد بطاقة مستقلة للصف السادس" },
+      { teacher: "رائد ناصر محمد حديب", track: "نسبة 10%", program: "النسك (الوضوء)", grade: "رابع ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 1 – 3", status: "available", note: "الوضوء - رائد حديب - رابع ابتدائي.pdf + شاهدان" },
+      { teacher: "أحمد مجلي", track: "نسبة 10%", program: "نموذج الأمم المتحدة", grade: "ثاني متوسط", stage: "متوسط", weeks: "الأسبوع 1 – 6", status: "available", note: "الأمم المتحدة - أحمد مجلي - ثاني متوسط.pdf + 4 شواهد" },
+      { teacher: "أحمد مجلي", track: "نسبة 10%", program: "نموذج الأمم المتحدة", grade: "ثالث متوسط", stage: "متوسط", weeks: "الأسبوع 1 – 6", status: "available", note: "الأمم المتحدة - أحمد مجلي - ثالث متوسط.pdf + 4 شواهد" },
+      { teacher: "علي أحمد علي عسيري", track: "نسبة 10%", program: "نموذج الأمم المتحدة", grade: "أول متوسط", stage: "متوسط", weeks: "الأسبوع 1 – 6", status: "available", note: "الأمم المتحدة - علي أحمد - أول متوسط.pdf" },
+      { teacher: "حسين عامر أحمد الشهري", track: "نسبة 10%", program: "الخط العربي", grade: "خامس وسادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 4، 6، 7", status: "missing", note: "مجلد نسبة 10% فارغ (التقرير السابق يخص الحصة الرسمية)" },
+      { teacher: "محمد سعيد", track: "نسبة 10%", program: "الخط العربي", grade: "رابع ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 4، 6، 7", status: "missing", note: "مجلد المعلم فارغ" },
+      { teacher: "إبراهيم جمعان", track: "نسبة 10%", program: "الفنون البصرية والتشكيلية", grade: "أول وثاني متوسط", stage: "متوسط", weeks: "الأسبوع 7 – 9", status: "missing", note: "مجلد المعلم فارغ" },
+      { teacher: "علي عماش محمد عسيري", track: "نسبة 10%", program: "الفنون البصرية والتشكيلية", grade: "ثالث متوسط", stage: "متوسط", weeks: "الأسبوع 7 – 9", status: "missing", note: "مجلد المعلم فارغ" },
+      { teacher: "علي ناصر / علي عبد الله", track: "نسبة 10%", program: "السيرة النبوية", grade: "رابع وسادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 8 – 9", status: "missing", note: "مجلد علي ناصر فارغ" },
+      { teacher: "أحمد سعيد", track: "نسبة 10%", program: "الأمن السيبراني + اللياقة والصحة البدنية", grade: "متوسط (1-3) + ابتدائي (4-6)", stage: "ابتدائي / متوسط", weeks: "الأسبوع 10 – 11", status: "missing", note: "مجلد المعلم فارغ" },
+      { teacher: "حسن محمد جابر عسيري", track: "نسبة 10%", program: "صافرة واصطفاف", grade: "رابع وخامس وسادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 12 – 14", status: "missing", note: "مجلد المعلم فارغ" },
+      { teacher: "زايد محمد", track: "نسبة 10%", program: "الفن التراثي المعاصر", grade: "أول وثاني وثالث متوسط", stage: "متوسط", weeks: "الأسبوع 12 – 14", status: "missing", note: "مجلد المعلم فارغ" },
+      { teacher: "عيسى الأسلمي (عيسى حسن)", track: "نسبة 10%", program: "صحتي في بيئتي", grade: "خامس وسادس ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 15 – 17", status: "in_progress", note: "بدأ التنفيذ في الأسبوع 15" },
+      { teacher: "حسن زاهر", track: "نسبة 10%", program: "صحتي في بيئتي", grade: "رابع ابتدائي", stage: "ابتدائي", weeks: "الأسبوع 15 – 17", status: "in_progress", note: "بدأ التنفيذ في الأسبوع 15" },
+      { teacher: "علي عماش محمد عسيري", track: "نسبة 10%", program: "مهاراتي الكشفية", grade: "ثالث متوسط", stage: "متوسط", weeks: "الأسبوع 15 – 17", status: "in_progress", note: "بدأ التنفيذ في الأسبوع 15" },
+      { teacher: "إبراهيم جمعان", track: "نسبة 10%", program: "مهاراتي الكشفية", grade: "ثاني متوسط", stage: "متوسط", weeks: "الأسبوع 15 – 17", status: "in_progress", note: "بدأ التنفيذ في الأسبوع 15" }
+    ];
+
+    const state = { tab: 'all', status: 'all', stage: 'all', query: '' };
+
+    const STATUS_META = {
+      available: { label: '✅ متوفر', cls: 'badge-ok' },
+      missing: { label: '❌ متبقي', cls: 'badge-miss' },
+      in_progress: { label: '⏳ قيد التنفيذ', cls: 'badge-prog' }
+    };
+
+    function calcStats(items) {
+      const ok = items.filter(r => r.status === 'available').length;
+      const miss = items.filter(r => r.status === 'missing').length;
+      const prog = items.filter(r => r.status === 'in_progress').length;
+      const due = ok + miss;
+      const pct = due ? Math.round((ok / due) * 100) : 0;
+      return { total: items.length, ok, miss, prog, due, pct };
+    }
+
+    function renderKPIs() {
+      const all = calcStats(RECORDS);
+      document.getElementById('kpi-total').textContent = all.total;
+      document.getElementById('kpi-total-sub').textContent = `${all.due} منتهي ومطلوب تقريره + ${all.prog} قيد التنفيذ`;
+      document.getElementById('kpi-ok').textContent = all.ok;
+      document.getElementById('kpi-ok-sub').textContent = `نسبة الإنجاز من المنتهي: ${all.pct}%`;
+      document.getElementById('kpi-miss').textContent = all.miss;
+      document.getElementById('kpi-miss-sub').textContent = `مطلوب استكمالها من المعلمين`;
+      document.getElementById('kpi-prog').textContent = all.prog;
+
+      renderBar('bar-official', 'legend-official', RECORDS.filter(r => r.track === 'حصة رسمية'));
+      renderBar('bar-ten', 'legend-ten', RECORDS.filter(r => r.track === 'نسبة 10%'));
+    }
+
+    function renderBar(barId, legendId, items) {
+      const s = calcStats(items);
+      const pOk = (s.ok / s.total) * 100;
+      const pMiss = (s.miss / s.total) * 100;
+      const pProg = (s.prog / s.total) * 100;
+      document.getElementById(barId).innerHTML = `
+        <div class="bar-seg-ok" style="width:${pOk}%"></div>
+        <div class="bar-seg-miss" style="width:${pMiss}%"></div>
+        <div class="bar-seg-prog" style="width:${pProg}%"></div>
+      `;
+      document.getElementById(legendId).innerHTML = `
+        <span><i class="dot" style="background:var(--ok)"></i>متوفر: <strong>${s.ok}</strong> (${s.pct}% من المنتهي)</span>
+        <span><i class="dot" style="background:var(--miss)"></i>متبقي: <strong>${s.miss}</strong></span>
+        <span><i class="dot" style="background:var(--prog)"></i>قيد التنفيذ: <strong>${s.prog}</strong></span>
+      `;
+    }
+
+    function filteredRecords() {
+      return RECORDS.filter(r => {
+        if (state.tab === 'official' && r.track !== 'حصة رسمية') return false;
+        if (state.tab === 'ten' && r.track !== 'نسبة 10%') return false;
+        if (state.status !== 'all' && r.status !== state.status) return false;
+        if (state.stage !== 'all' && !r.stage.includes(state.stage)) return false;
+        if (state.query) {
+          const q = state.query.trim();
+          const hay = `${r.teacher} ${r.program} ${r.grade} ${r.note}`;
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const rows = filteredRecords();
+      const tbody = document.getElementById('table-body');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:2rem">لا توجد سجلات مطابقة لمعايير التصفية الحالية.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const sm = STATUS_META[r.status];
+        return `
+          <tr>
+            <th>${r.teacher}</th>
+            <td><span class="track-pill">${r.track}</span></td>
+            <td>${r.program}</td>
+            <td>${r.grade}</td>
+            <td>${r.weeks}</td>
+            <td><span class="badge ${sm.cls}">${sm.label}</span></td>
+            <td>${r.note}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderTeachers() {
+      const byTeacher = new Map();
+      for (const r of RECORDS) {
+        if (!byTeacher.has(r.teacher)) byTeacher.set(r.teacher, []);
+        byTeacher.get(r.teacher).push(r);
+      }
+      const grid = document.getElementById('teacher-grid');
+      const entries = [...byTeacher.entries()].sort((a, b) => {
+        const ma = a[1].filter(x => x.status === 'missing').length;
+        const mb = b[1].filter(x => x.status === 'missing').length;
+        return mb - ma;
+      });
+
+      grid.innerHTML = entries.map(([teacher, list], idx) => {
+        const ok = list.filter(x => x.status === 'available').length;
+        const missList = list.filter(x => x.status === 'missing');
+        const prog = list.filter(x => x.status === 'in_progress').length;
+        return `
+          <article class="teacher-card">
+            <div class="teacher-head">
+              <span class="teacher-name">${teacher}</span>
+              <span class="badge ${missList.length ? 'badge-miss' : 'badge-ok'}">
+                ${missList.length ? `متبقي ${missList.length}` : 'مكتمل'}
+              </span>
+            </div>
+            <div style="font-size:0.84rem;color:var(--muted)">
+              متوفر: <strong>${ok}</strong> | متبقي: <strong>${missList.length}</strong> | قيد التنفيذ: <strong>${prog}</strong>
+            </div>
+            <ul class="teacher-list">
+              ${list.map(x => `<li>${STATUS_META[x.status].label} — ${x.program} (${x.grade}) [${x.track}]</li>`).join('')}
+            </ul>
+            ${missList.length ? `<button type="button" class="btn btn-primary copy-msg" data-teacher-idx="${idx}">نسخ رسالة تذكير واتساب</button>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.copy-msg').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [teacher, list] = entries[Number(btn.dataset.teacherIdx)];
+          const missing = list.filter(x => x.status === 'missing');
+          const lines = missing.map((m, i) => `${i + 1}. ${m.program} (${m.grade} - ${m.track})`).join('\n');
+          const msg = `السلام عليكم أستاذ ${teacher}،\nآمل التكرم برفع تقارير/بطاقات تنفيذ برامج النشاط المتبقية حتى الأسبوع الخامس عشر:\n${lines}\nمع خالص الشكر والتقدير — رائد النشاط الطلابي.`;
+          navigator.clipboard?.writeText(msg).then(() => showToast('تم نسخ رسالة التذكير بنجاح'));
+        });
+      });
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // Tabs wiring
+    const tabs = [...document.querySelectorAll('.tablist button')];
+    const panelTable = document.getElementById('panel-table');
+    const panelTeachers = document.getElementById('panel-teachers');
+    const filtersBar = document.getElementById('filters-bar');
+
+    function selectTab(tabBtn) {
+      tabs.forEach(t => {
+        const active = t === tabBtn;
+        t.setAttribute('aria-selected', String(active));
+        t.toggleAttribute('focusgroupstart', active);
+      });
+      tabBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+      if (tabBtn.id === 'tab-teachers') {
+        panelTable.hidden = 'until-found';
+        panelTable.removeAttribute('tabindex');
+        panelTeachers.hidden = false;
+        panelTeachers.setAttribute('tabindex', '0');
+        filtersBar.hidden = true;
+      } else {
+        panelTeachers.hidden = 'until-found';
+        panelTeachers.removeAttribute('tabindex');
+        panelTable.hidden = false;
+        panelTable.setAttribute('tabindex', '0');
+        filtersBar.hidden = false;
+        state.tab = tabBtn.id === 'tab-official' ? 'official' : tabBtn.id === 'tab-ten' ? 'ten' : 'all';
+        renderTable();
+      }
+    }
+
+    tabs.forEach(btn => btn.addEventListener('click', () => selectTab(btn)));
+    panelTable.addEventListener('beforematch', () => selectTab(document.getElementById('tab-all')));
+    panelTeachers.addEventListener('beforematch', () => selectTab(document.getElementById('tab-teachers')));
+
+    // Filter chips
+    document.querySelectorAll('.chip[data-status]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip[data-status]').forEach(c => c.setAttribute('aria-pressed', 'false'));
+        chip.setAttribute('aria-pressed', 'true');
+        state.status = chip.dataset.status;
+        renderTable();
+      });
+    });
+
+    document.getElementById('stage-filter').addEventListener('change', e => {
+      state.stage = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.query = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('export-csv').addEventListener('click', () => {
+      const rows = filteredRecords();
+      const header = ['المعلم', 'المسار', 'البرنامج', 'الصف', 'المرحلة', 'فترة التنفيذ', 'الحالة', 'الملاحظات'];
+      const csvRows = [header, ...rows.map(r => [r.teacher, r.track, r.program, r.grade, r.stage, r.weeks, STATUS_META[r.status].label, r.note])]
+        .map(row => row.map(v => `"${String(v).replaceAll('"', '""')}"`).join(','));
+      const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nashat-reports-week15.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف CSV بنجاح');
+    });
+
+    renderKPIs();
+    renderTable();
+    renderTeachers();
+  </script>
+</body>
+</html>
