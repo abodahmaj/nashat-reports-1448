@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بطاقة تنفيذ برنامج النشاط الطلابي | مجمع الثقافة التعليمي 1448هـ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-primary: #0a3845;
+      --brand-secondary: #0d4a5a;
+      --brand-accent: #146c78;
+      --brand-tint: #eef5f7;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --border-color: #dce3ea;
+      --text-main: #1e293b;
+      --text-muted: #5b6877;
+      --success: #16803c;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --radius: 12px;
+
+      /* Active PDF Theme Variables */
+      --pdf-grad-start: #0a3845;
+      --pdf-grad-end: #0d4a5a;
+      --pdf-row-alt: #f0f7f8;
+      --pdf-border: #1e4b56;
+    }
+
+    body[data-theme="gradient"] {
+      --pdf-grad-start: #3fae70;
+      --pdf-grad-end: #277eb3;
+      --pdf-row-alt: #eff8f5;
+      --pdf-border: #277eb3;
+    }
+
+    body[data-theme="lavender"] {
+      --pdf-grad-start: #584568;
+      --pdf-grad-end: #9668b7;
+      --pdf-row-alt: #f6f2fa;
+      --pdf-border: #584568;
+    }
+
+    body[data-ink-saver="true"] {
+      --pdf-row-alt: #ffffff;
+      --pdf-border: #475569;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      accent-color: var(--brand-accent);
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Top Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+      color: #fff;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(10, 56, 69, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 4px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
+    }
+
+    .btn-primary { background: #ffffff; color: var(--brand-primary); }
+    .btn-primary:hover { background: #f1f5f9; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #146c32; }
+    .btn-warning { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .btn-warning:hover { background: #fde68a; }
+    .btn-outline-danger { background: #fff; color: var(--danger); border-color: #fca5a5; }
+    .btn-outline-danger:hover { background: #fef2f2; }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.24); }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1440px;
+      margin: 1.25rem auto;
+      padding: 0 1rem 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Form Cards */
+    .form-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 0.9rem;
+      padding-block-end: 0.6rem;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .form-card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--brand-tint);
+      color: var(--brand-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .info-banner {
+      background: #eef7f9;
+      border: 1px solid #cce6ec;
+      color: #0e4a57;
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.86rem;
+      margin-block-end: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-block-end: 0.8rem;
+    }
+
+    .field:last-child {
+      margin-block-end: 0;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .req-star {
+      color: var(--danger);
+      margin-inline-start: 2px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 0.55rem 0.8rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text-main);
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--brand-accent);
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--danger);
+      background-color: #fef2f2;
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: block;
+    }
+
+    /* Chip Checkboxes for Madrasati Icon */
+    fieldset.chip-group {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    fieldset.chip-group legend {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-block-end: 0.45rem;
+      padding: 0;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .chip-label:has(input:checked) {
+      background: var(--brand-tint);
+      border-color: var(--brand-accent);
+      color: var(--brand-primary);
+    }
+
+    @supports not (accent-color: #0d4a5a) {
+      input[type="checkbox"].native-check {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    /* Evidence Upload Box */
+    .upload-zone {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .upload-zone.drag-over {
+      border-color: var(--brand-accent);
+      background: var(--brand-tint);
+    }
+
+    .upload-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .thumb-card {
+      position: relative;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .thumb-card img {
+      width: 100%;
+      height: 105px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-remove {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .thumb-caption {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.4rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.4rem 0;
+    }
+
+    .switch-row label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    /* Storage & Theme Toolbar */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-count {
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .theme-pill {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+      background: #fff;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .theme-pill[aria-pressed="true"] {
+      border-color: var(--brand-accent);
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Live A4 Preview Column */
+    .preview-column {
+      position: sticky;
+      top: 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .preview-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .a4-viewport {
+      background: #cbd5e1;
+      padding: 1rem;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    /* Exact A4 Printable Sheet */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      color: #0f172a;
+      font-family: 'Noto Kufi Arabic', 'Tajawal', sans-serif;
+      padding: 11mm 12mm 14mm;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .sheet-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 4mm;
+    }
+
+    .sheet-school-meta {
+      font-size: 9.5pt;
+      line-height: 1.6;
+      font-weight: 700;
+      color: var(--pdf-grad-start);
+    }
+
+    .sheet-moe-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sheet-title {
+      text-align: center;
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--pdf-grad-start);
+      margin: 2mm 0 4mm;
+      padding-bottom: 2.5mm;
+      border-bottom: 2px solid var(--pdf-grad-end);
+    }
+
+    /* Official 13-Row Ministry Table */
+    .card-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.6pt;
+      margin-bottom: 4mm;
+    }
+
+    .card-table th,
+    .card-table td {
+      border: 1px solid var(--pdf-border);
+      padding: 5.5px 8px;
+      vertical-align: middle;
+    }
+
+    .card-table tr:nth-child(even) td,
+    .card-table tr:nth-child(even) th {
+      background-color: var(--pdf-row-alt);
+    }
+
+    .card-table th {
+      width: 27%;
+      text-align: right;
+      font-weight: 700;
+      color: var(--pdf-grad-start);
+    }
+
+    .card-table td {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .sub-label {
+      font-weight: 700;
+      color: var(--pdf-grad-start);
+      margin-inline-end: 4px;
+    }
+
+    .madrasati-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px 10px;
+      font-size: 8.8pt;
+    }
+
+    /* Signatures & Stamp Footer */
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 3mm;
+      text-align: center;
+      align-items: end;
+    }
+
+    .sig-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 6px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.6pt;
+      background: #fff;
+    }
+
+    .sig-box.hidden-sig {
+      display: none;
+    }
+
+    .sig-role {
+      font-weight: 800;
+      color: var(--pdf-grad-start);
+    }
+
+    .sig-img-wrap {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .sig-img {
+      max-height: 38px;
+      max-width: 115px;
+      object-fit: contain;
+    }
+
+    .stamp-overlay {
+      position: absolute;
+      left: -18px;
+      top: -12px;
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      opacity: 0.86;
+      pointer-events: none;
+    }
+
+    .sig-name {
+      font-weight: 700;
+    }
+
+    .sig-date {
+      font-size: 8pt;
+      color: #475569;
+    }
+
+    .sheet-footnote {
+      font-size: 8pt;
+      color: #475569;
+      margin: 3mm 0 2mm;
+    }
+
+    .sheet-bottom-bar {
+      background: linear-gradient(90deg, var(--pdf-grad-start), var(--pdf-grad-end));
+      color: #fff;
+      text-align: center;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    body[data-ink-saver="true"] .sheet-bottom-bar {
+      background: #fff;
+      color: #0f172a;
+      border: 1.5px solid #475569;
+    }
+
+    /* Evidence Page 2 */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6mm;
+      flex: 1;
+      align-content: start;
+      margin-top: 3mm;
+    }
+
+    .evidence-grid.count-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .evidence-grid.count-3 .evidence-item:last-child {
+      grid-column: 1 / -1;
+      max-height: 98mm;
+    }
+
+    .evidence-item {
+      border: 1.5px solid var(--pdf-border);
+      border-radius: 8px;
+      padding: 4px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-height: 115mm;
+      overflow: hidden;
+    }
+
+    .evidence-item img {
+      width: 100%;
+      height: 100%;
+      max-height: 102mm;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .evidence-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--pdf-grad-start);
+      margin-top: 3px;
+    }
+
+    /* Responsive scale of A4 preview on smaller screens */
+    @media screen and (max-width: 900px) {
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 1rem;
+      }
+      .signatures-grid {
+        grid-template-columns: 1fr;
+      }
+      .evidence-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / Save as PDF Rules */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .app-header,
+      .form-column,
+      .preview-toolbar {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+      .preview-column {
+        position: static !important;
+      }
+      .a4-viewport {
+        background: #fff !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body data-theme="original" data-ink-saver="false">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <img src="assets/moe_logo.png" alt="شعار وزارة التعليم" class="brand-logo">
+        <div>
+          <h1 class="brand-title">بطاقة تنفيذ برنامج نشاط طلابي — مجمع الثقافة التعليمي</h1>
+          <p class="brand-subtitle">الإدارة العامة للتعليم بمنطقة عسير • محافظة رجال ألمع • العام الدراسي ١٤٤٨هـ</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="../" class="btn btn-ghost" style="text-decoration:none;">📊 لوحة متابعة التقارير</a>
+        <button type="button" class="btn btn-primary" id="btn-print-top">🖨️ طباعة / حفظ PDF</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset-top">↺ استعادة الافتراضي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left/Right RTL Column 1: Interactive Form -->
+    <section class="form-column" aria-label="نموذج تعبئة بطاقة تنفيذ البرنامج">
+      <form id="card-form" novalidate>
+        <!-- Quick Teacher & Plan Selector -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">
+              <span class="icon-badge" aria-hidden="true">👤</span>
+              الاختيار السريع من خطة النشاط 1448هـ
+            </h2>
+          </div>
+          <div class="info-banner">
+            <span aria-hidden="true">💡</span>
+            <span>اختر اسمك ليتم تعبئة البرنامج والمجال وعدد الحصص والصف والتواريخ وتوقيعك تلقائياً، ولن يتبقى عليك سوى رفع صور الشواهد.</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="teacher-select">اختر اسم المعلم <span class="req-star" aria-hidden="true">*</span></label>
+              <select id="teacher-select" name="teacherSelect" required data-error="teacher-select-error">
+                <option value="" disabled selected>-- اختر المعلم من القائمة --</option>
+              </select>
+              <div id="teacher-select-error" class="error-msg">يرجى اختيار اسم المعلم أولاً.</div>
+            </div>
+
+            <div class="field">
+              <label for="program-select">البرنامج المسند في الخطة</label>
+              <select id="program-select" name="programSelect">
+                <option value="">-- اختر المعلم أولاً لعرض برامجه --</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Drafts Toolbar & Theme -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">
+              <span class="icon-badge" aria-hidden="true">💾</span>
+              المسودات المحفوظة ومظهر البطاقة
+            </h2>
+            <span class="badge-count" id="saved-count">0 / 10</span>
+          </div>
+          <div class="toolbar-row" style="margin-block-end: 0.85rem;">
+            <div style="flex: 1 1 220px;">
+              <label for="saved-reports-dropdown" class="visually-hidden">التقارير المحفوظة</label>
+              <select id="saved-reports-dropdown">
+                <option value="">-- اختر مسودة محفوظة --</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-success" id="btn-save-draft">حفظ المسودة</button>
+            <button type="button" class="btn btn-outline-danger" id="btn-delete-draft" disabled>حذف</button>
+          </div>
+
+          <div class="toolbar-row" style="justify-content: space-between;">
+            <div class="theme-pills" role="group" aria-label="ثيم البطاقة">
+              <button type="button" class="theme-pill" data-theme-choice="original" aria-pressed="true">
+                <span class="swatch" style="background: linear-gradient(135deg,#0a3845,#0d4a5a);"></span> الأساسي
+              </button>
+              <button type="button" class="theme-pill" data-theme-choice="gradient" aria-pressed="false">
+                <span class="swatch" style="background: linear-gradient(135deg,#3fae70,#277eb3);"></span> تدرج
+              </button>
+              <button type="button" class="theme-pill" data-theme-choice="lavender" aria-pressed="false">
+                <span class="swatch" style="background: linear-gradient(135deg,#584568,#9668b7);"></span> لافندر
+              </button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;">
+              <input type="checkbox" id="ink-saver-toggle">
+              <span>موفّر الحبر للطباعة</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Program Details -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">
+              <span class="icon-badge" aria-hidden="true">📋</span>
+              بيانات البطاقة والبرنامج
+            </h2>
+          </div>
+
+          <div class="field">
+            <label for="report-title">عنوان البطاقة <span class="req-star" aria-hidden="true">*</span></label>
+            <input type="text" id="report-title" name="reportTitle" required maxlength="150" value="بطاقة تنفيذ برنامج نشاط طلابي*" data-error="report-title-error">
+            <div id="report-title-error" class="error-msg">عنوان البطاقة مطلوب.</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="program-name">اسم البرنامج</label>
+              <input type="text" id="program-name" name="programName" maxlength="150" value="السيرة النبوية">
+            </div>
+            <div class="field">
+              <label for="activity-field">المجال</label>
+              <input type="text" id="activity-field" name="activityField" maxlength="150" value="المواطنة والحياة">
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="periods-count">عدد حصص البرنامج</label>
+              <input type="text" id="periods-count" name="periodsCount" maxlength="50" value="4">
+            </div>
+            <div class="field">
+              <label for="semester">الفصل الدراسي</label>
+              <input type="text" id="semester" name="semester" maxlength="100" value="الفصل الدراسي الأول">
+            </div>
+            <div class="field">
+              <label for="grade-class">الصف</label>
+              <input type="text" id="grade-class" name="gradeClass" maxlength="100" value="رابع ابتدائي">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="executed-by">المعلم المنفذ</label>
+            <input type="text" id="executed-by" name="executedBy" maxlength="150" value="">
+          </div>
+        </div>
+
+        <!-- Execution Timeline -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">
+              <span class="icon-badge" aria-hidden="true">📅</span>
+              زمن التنفيذ
+            </h2>
+          </div>
+          <div class="info-banner">
+            <span aria-hidden="true">ℹ️</span>
+            <span>اكتب الأرقام بأي لغة؛ خيار «الأرقام العربية (١٢٣)» أسفل النموذج يوحّدها تلقائياً في البطاقة.</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="start-day">بداية التنفيذ – اليوم</label>
+              <input type="text" id="start-day" name="startDay" maxlength="50" value="الأحد">
+            </div>
+            <div class="field">
+              <label for="start-week">بداية التنفيذ – الأسبوع</label>
+              <input type="text" id="start-week" name="startWeek" maxlength="50" value="الثاني">
+            </div>
+            <div class="field">
+              <label for="start-date">بداية التنفيذ – التاريخ</label>
+              <input type="text" id="start-date" name="startDate" maxlength="50" value="17 / 03 / 1448هـ">
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="end-day">نهاية التنفيذ – اليوم</label>
+              <input type="text" id="end-day" name="endDay" maxlength="50" value="الخميس">
+            </div>
+            <div class="field">
+              <label for="end-week">نهاية التنفيذ – الأسبوع</label>
+              <input type="text" id="end-week" name="endWeek" maxlength="50" value="الرابع">
+            </div>
+            <div class="field">
+              <label for="end-date">نهاية التنفيذ – التاريخ</label>
+              <input type="text" id="end-date" name="endDate" maxlength="50" value="06 / 04 / 1448هـ">
+            </div>
+          </div>
+        </div>
+
+        <!-- Participants & Madrasati -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">
+              <span class="icon-badge" aria-hidden="true">👥</span>
+              المشاركون ومنصة مدرستي
+            </h2>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="participants-count">عدد الطلبة المشاركين</label>
+              <input type="text" id="participants-count" name="participantsCount" maxlength="50" value="9">
+            </div>
+            <div class="field">
+              <label for="special-needs-count">عدد ذوي الإعاقة المشاركين</label>
+              <input type="text" id="special-needs-count" name="specialNeedsCount" maxlength="50" value="0">
+            </div>
+            <div class="field">
+              <label for="parents-count">عدد أولياء الأمور المشاركين</label>
+              <input type="text" id="parents-count" name="parentsCount" maxlength="50" value="4">
+            </div>
+          </div>
+
+          <fieldset class="chip-group">
+            <legend>عند تنفيذ المشاركة عبر منصة مدرستي، ما هي أيقونة التنفيذ:</legend>
+            <div class="chips-wrap">
+              <label class="chip-label">
+                <input type="checkbox" name="madrasatiIcon" value="بنك الإثراءات" checked>
+                <span>بنك الإثراءات</span>
+              </label>
+              <label class="chip-label">
+                <input type="checkbox" name="madrasatiIcon" value="التطوير الذاتي">
+                <span>التطوير الذاتي</span>
+              </label>
+              <label class="chip-label">
+                <input type="checkbox" name="madrasatiIcon" value="قيمنا الغالية">
+                <span>قيمنا الغالية</span>
+              </label>
+              <label class="chip-label">
+                <input type="checkbox" name="madrasatiIcon" value="نادي القراءة">
+                <span>نادي القراءة</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Community Partnerships & Notes -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">
+              <span class="icon-badge" aria-hidden="true">🤝</span>
+              الشراكات المجتمعية والملاحظات
+            </h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="partnerships-count">عدد الشراكات المجتمعية</label>
+              <input type="text" id="partnerships-count" name="partnershipsCount" maxlength="50" value="0">
+            </div>
+            <div class="field">
+              <label for="partnerships-names">أسماء الشراكات المجتمعية</label>
+              <input type="text" id="partnerships-names" name="partnershipsNames" maxlength="150" value="لا يوجد">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">ملاحظات</label>
+            <textarea id="notes" name="notes" maxlength="350" placeholder="أضف أي ملاحظات ختامية حول تنفيذ البرنامج (اختياري)..."></textarea>
+          </div>
+        </div>
+
+        <!-- Signatures & Stamp -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">
+              <span class="icon-badge" aria-hidden="true">✍️</span>
+              التوقيعات والختم المدرسي
+            </h2>
+          </div>
+
+          <div class="switch-row" style="margin-block-end: 0.75rem;">
+            <label for="include-digital-sigs">
+              <input type="checkbox" id="include-digital-sigs" checked>
+              <span>إدراج التوقيعات الرقمية وختم المدرسة تلقائياً</span>
+            </label>
+            <label for="include-stamp">
+              <input type="checkbox" id="include-stamp">
+              <span>إظهار ختم المدرسة</span>
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="sig-teacher-name">المعلم المنفذ</label>
+              <input type="text" id="sig-teacher-name" maxlength="120" value="">
+            </div>
+            <div class="field">
+              <label for="sig-leader-name">رائد النشاط</label>
+              <input type="text" id="sig-leader-name" maxlength="120" value="علي يحيى هادي آل جبريل">
+            </div>
+            <div class="field">
+              <label for="sig-manager-name">مدير المدرسة</label>
+              <input type="text" id="sig-manager-name" maxlength="120" value="يحيى علي آل دحان">
+            </div>
+          </div>
+
+          <div id="custom-sig-fallback" style="display:none; margin-top:0.5rem;">
+            <div class="info-banner" style="margin-bottom:0.5rem;">
+              <span aria-hidden="true">⚠️</span>
+              <span>لا يتوفر توقيع رقمي محفوظ لهذا المعلم حالياً؛ يمكنك رفع صورة توقيع اختيارية هنا:</span>
+            </div>
+            <input type="file" id="custom-teacher-sig-input" accept="image/*">
+          </div>
+        </div>
+
+        <!-- Evidence Images -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">
+              <span class="icon-badge" aria-hidden="true">🖼️</span>
+              الشواهد المصورة (من ٢ إلى ٣ صور)
+            </h2>
+            <span class="badge-count" id="evidence-count-badge">0 / 3</span>
+          </div>
+
+          <div class="upload-zone" id="upload-zone">
+            <p style="margin:0 0 0.65rem; font-weight:700;">اسحب صور الشواهد إلى هنا أو اخترها من جهازك</p>
+            <input type="file" id="evidence-input" accept="image/*" multiple class="visually-hidden">
+            <button type="button" class="btn btn-success" id="btn-pick-evidence">📷 اختيار صور الشواهد (حتى ٣ صور)</button>
+            <p style="margin:0.5rem 0 0; font-size:0.82rem; color:var(--text-muted);">يتم ضغط الصور تلقائياً وتنسيقها في صفحة الشواهد المرفقة بالبطاقة.</p>
+          </div>
+          <div class="upload-thumbs" id="evidence-thumbs"></div>
+        </div>
+
+        <!-- Digits & Submit -->
+        <div class="form-card">
+          <div class="switch-row">
+            <label for="arabic-digits-toggle">
+              <input type="checkbox" id="arabic-digits-toggle" checked>
+              <span>تحويل الأرقام إلى العربية (١٢٣)</span>
+            </label>
+          </div>
+          <div class="toolbar-row" style="margin-top: 0.75rem;">
+            <button type="submit" class="btn btn-success" style="flex:1;">🖨️ معاينة وطباعة / حفظ PDF</button>
+            <button type="button" class="btn btn-warning" id="btn-reset-bottom">↺ استعادة القيم الافتراضية</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Column 2: Live A4 Preview -->
+    <aside class="preview-column" aria-label="المعاينة الفورية للبطاقة">
+      <div class="preview-toolbar">
+        <strong style="color:var(--brand-primary);">📄 المعاينة الحية للبطاقة (A4)</strong>
+        <button type="button" class="btn btn-success" id="btn-print-preview">طباعة / حفظ كـ PDF</button>
+      </div>
+
+      <div class="a4-viewport" id="a4-viewport">
+        <!-- Page 1: Official Card -->
+        <article class="a4-sheet" id="sheet-page-1">
+          <div>
+            <div class="sheet-top">
+              <div class="sheet-school-meta">
+                <div>المملكة العربية السعودية</div>
+                <div>وزارة التعليم</div>
+                <div>الإدارة العامة للتعليم بمنطقة عسير – محافظة رجال ألمع</div>
+                <div>مجمع الثقافة التعليمي (ابتدائي – متوسط)</div>
+              </div>
+              <img src="assets/moe_logo.png" alt="شعار وزارة التعليم" class="sheet-moe-logo">
+            </div>
+
+            <h2 class="sheet-title" id="pv-title">بطاقة تنفيذ برنامج نشاط طلابي*</h2>
+
+            <table class="card-table">
+              <tbody>
+                <tr>
+                  <th>اسم البرنامج</th>
+                  <td colspan="3" id="pv-program-name">السيرة النبوية</td>
+                </tr>
+                <tr>
+                  <th>المجال</th>
+                  <td colspan="3" id="pv-activity-field">المواطنة والحياة</td>
+                </tr>
+                <tr>
+                  <th>عدد حصص البرنامج</th>
+                  <td colspan="3" id="pv-periods-count">٤</td>
+                </tr>
+                <tr>
+                  <th>الفصل الدراسي</th>
+                  <td colspan="3" id="pv-semester">الفصل الدراسي الأول</td>
+                </tr>
+                <tr>
+                  <th>الصف</th>
+                  <td colspan="3" id="pv-grade-class">رابع ابتدائي</td>
+                </tr>
+                <tr>
+                  <th>المعلم المنفذ</th>
+                  <td colspan="3" id="pv-executed-by">—</td>
+                </tr>
+                <tr>
+                  <th>بداية التنفيذ</th>
+                  <td><span class="sub-label">اليوم:</span> <span id="pv-start-day">الأحد</span></td>
+                  <td><span class="sub-label">الأسبوع:</span> <span id="pv-start-week">الثاني</span></td>
+                  <td><span class="sub-label">التاريخ:</span> <span id="pv-start-date">١٧ / ٠٣ / ١٤٤٨هـ</span></td>
+                </tr>
+                <tr>
+                  <th>نهاية التنفيذ</th>
+                  <td><span class="sub-label">اليوم:</span> <span id="pv-end-day">الخميس</span></td>
+                  <td><span class="sub-label">الأسبوع:</span> <span id="pv-end-week">الرابع</span></td>
+                  <td><span class="sub-label">التاريخ:</span> <span id="pv-end-date">٠٦ / ٠٤ / ١٤٤٨هـ</span></td>
+                </tr>
+                <tr>
+                  <th>عدد الطلبة المشاركين</th>
+                  <td colspan="3" id="pv-participants-count">٩</td>
+                </tr>
+                <tr>
+                  <th>عدد الطلبة من ذوي الإعاقة</th>
+                  <td colspan="3" id="pv-special-needs-count">٠</td>
+                </tr>
+                <tr>
+                  <th>عدد أولياء الأمور المشاركين</th>
+                  <td id="pv-parents-count" style="width:14%;">٤</td>
+                  <th style="width:24%;">أيقونة منصة مدرستي</th>
+                  <td>
+                    <ul class="madrasati-list" id="pv-madrasati-list"></ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th>عدد الشراكات المجتمعية</th>
+                  <td id="pv-partnerships-count">٠</td>
+                  <th>أسماء الشراكات</th>
+                  <td id="pv-partnerships-names">لا يوجد</td>
+                </tr>
+                <tr>
+                  <th>ملاحظات</th>
+                  <td colspan="3" id="pv-notes" style="min-height: 28px;">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="signatures-grid">
+              <div class="sig-box" id="pv-sig-teacher-box">
+                <div class="sig-role">المعلم المنفذ</div>
+                <div class="sig-img-wrap">
+                  <img id="pv-sig-teacher-img" class="sig-img" alt="توقيع المعلم المنفذ" style="display:none;">
+                </div>
+                <div class="sig-name" id="pv-sig-teacher-name">—</div>
+                <div class="sig-date" id="pv-sig-teacher-date">٠٦ / ٠٤ / ١٤٤٨هـ</div>
+              </div>
+
+              <div class="sig-box" id="pv-sig-leader-box">
+                <div class="sig-role">رائد النشاط</div>
+                <div class="sig-img-wrap">
+                  <img src="assets/sig_leader.png" id="pv-sig-leader-img" class="sig-img" alt="توقيع رائد النشاط">
+                </div>
+                <div class="sig-name" id="pv-sig-leader-name">علي يحيى هادي آل جبريل</div>
+                <div class="sig-date" id="pv-sig-leader-date">٠٦ / ٠٤ / ١٤٤٨هـ</div>
+              </div>
+
+              <div class="sig-box" id="pv-sig-manager-box">
+                <div class="sig-role">مدير المدرسة</div>
+                <div class="sig-img-wrap">
+                  <img src="assets/sig_manager.png" id="pv-sig-manager-img" class="sig-img" alt="توقيع مدير المدرسة">
+                  <img src="assets/school_stamp.png" id="pv-stamp-img" class="stamp-overlay" alt="ختم المدرسة">
+                </div>
+                <div class="sig-name" id="pv-sig-manager-name">يحيى علي آل دحان</div>
+                <div class="sig-date" id="pv-sig-manager-date">٠٦ / ٠٤ / ١٤٤٨هـ</div>
+              </div>
+            </div>
+
+            <p class="sheet-footnote">• يتم تعبئة هذه البطاقة عند استكمال الحصص المخصصة للبرنامج وتوثيق شواهده المصورة في السجل الإلكتروني للنشاط.</p>
+            <div class="sheet-bottom-bar">مجمع الثقافة التعليمي – إدارة تعليم عسير | WWW.MOE.GOV.SA</div>
+          </div>
+        </article>
+
+        <!-- Page 2: Evidence Images (rendered automatically when images >= 1) -->
+        <article class="a4-sheet" id="sheet-page-2" style="display:none;">
+          <div>
+            <div class="sheet-top">
+              <div class="sheet-school-meta">
+                <div>مجمع الثقافة التعليمي (ابتدائي – متوسط)</div>
+                <div>شواهد تنفيذ برنامج: <strong id="pv-ev-program">السيرة النبوية</strong></div>
+                <div>المعلم المنفذ: <strong id="pv-ev-teacher">—</strong> | الصف: <strong id="pv-ev-grade">—</strong></div>
+              </div>
+              <img src="assets/moe_logo.png" alt="شعار وزارة التعليم" class="sheet-moe-logo">
+            </div>
+            <h2 class="sheet-title">شواهد تنفيذ البرنامج</h2>
+            <div class="evidence-grid" id="pv-evidence-grid"></div>
+          </div>
+          <div>
+            <div class="sheet-bottom-bar">مجمع الثقافة التعليمي – شواهد النشاط الطلابي ١٤٤٨هـ | WWW.MOE.GOV.SA</div>
+          </div>
+        </article>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // 1. Official Hijri Calendar Mapping for Semester 1 (1448 AH)
+    const WEEK_DATES = {
+      'الأول':       { start: '10 / 03 / 1448هـ', end: '14 / 03 / 1448هـ' },
+      'الثاني':      { start: '17 / 03 / 1448هـ', end: '21 / 03 / 1448هـ' },
+      'الثالث':      { start: '24 / 03 / 1448هـ', end: '28 / 03 / 1448هـ' },
+      'الرابع':      { start: '02 / 04 / 1448هـ', end: '06 / 04 / 1448هـ' },
+      'الخامس':      { start: '09 / 04 / 1448هـ', end: '13 / 04 / 1448هـ' },
+      'السادس':      { start: '16 / 04 / 1448هـ', end: '20 / 04 / 1448هـ' },
+      'السابع':      { start: '23 / 04 / 1448هـ', end: '27 / 04 / 1448هـ' },
+      'الثامن':      { start: '30 / 04 / 1448هـ', end: '04 / 05 / 1448هـ' },
+      'التاسع':      { start: '07 / 05 / 1448هـ', end: '11 / 05 / 1448هـ' },
+      'العاشر':      { start: '14 / 05 / 1448هـ', end: '18 / 05 / 1448هـ' },
+      'الحادي عشر':  { start: '21 / 05 / 1448هـ', end: '25 / 05 / 1448هـ' },
+      'الثاني عشر':  { start: '28 / 05 / 1448هـ', end: '02 / 06 / 1448هـ' },
+      'الثالث عشر':  { start: '05 / 06 / 1448هـ', end: '09 / 06 / 1448هـ' },
+      'الرابع عشر':  { start: '19 / 06 / 1448هـ', end: '23 / 06 / 1448هـ' },
+      'الخامس عشر':  { start: '26 / 06 / 1448هـ', end: '01 / 07 / 1448هـ' },
+      'السادس عشر':  { start: '04 / 07 / 1448هـ', end: '08 / 07 / 1448هـ' },
+      'السابع عشر':  { start: '11 / 07 / 1448هـ', end: '15 / 07 / 1448هـ' },
+      'الثامن عشر':  { start: '18 / 07 / 1448هـ', end: '22 / 07 / 1448هـ' }
+    };
+
+    // 2. Official 16 Teachers & Signature Assets
+    const TEACHERS = [
+      { name: 'ابراهيم علي جمعان عسيري',       sig: 'assets/sig_ibrahim_jamaan.png' },
+      { name: 'أحمد بن علي بن مجلي الرزيني',   sig: 'assets/sig_ahmed_majli.png' },
+      { name: 'أحمد سعيد أحمد الحيدي',          sig: 'assets/sig_ahmed_saeed.png' },
+      { name: 'أحمد ماطر حسن عسيري',           sig: 'assets/sig_ahmed_mater.png' },
+      { name: 'حسن بن محمد بن احمد زاهر',      sig: 'assets/sig_hassan_zaher.png' },
+      { name: 'حسن محمد جابر عسيري',           sig: 'assets/sig_hassan_jaber.png' },
+      { name: 'حسين عامر احمد الشهري',          sig: 'assets/sig_hussain_shehri.png' },
+      { name: 'رائد ناصر محمد حديب',           sig: 'assets/sig_raed_hudaib.png' },
+      { name: 'زائد محمد أحمد عسيري',          sig: 'assets/sig_zaed_asiri.png' },
+      { name: 'عبد الله ملفي موسى عسيري',      sig: 'assets/sig_abdullah_mulfi.png' },
+      { name: 'علي احمد علي عسيري',            sig: '' },
+      { name: 'علي عبدالله ناصر آل مانع',      sig: 'assets/sig_ali_nasser.png' },
+      { name: 'علي عماش محمد عسيري',           sig: 'assets/sig_ali_ammash.png' },
+      { name: 'علي يحيى هادي آل جبريل',        sig: 'assets/sig_leader.png' },
+      { name: 'عيسى حسن الأسلمي',              sig: 'assets/sig_issa_alaslami.png' },
+      { name: 'محمد سعيد ابن محمد العمري',      sig: 'assets/sig_mohammed_saeed.png' }
+    ];
+
+    // 3. Official Plan Programs (Official Activity Period + 10% Quota)
+    const PLAN_PROGRAMS = [
+      // الحصة الرسمية
+      { teacher: 'رائد ناصر محمد حديب',      track: 'الحصة الرسمية', program: 'السيرة النبوية',                        field: 'المواطنة والحياة',   periods: 4,  grade: 'رابع ابتدائي',  startW: 'الثاني',     endW: 'الرابع' },
+      { teacher: 'رائد ناصر محمد حديب',      track: 'الحصة الرسمية', program: 'خشبة وحبل',                            field: 'النشاط الكشفي',     periods: 12, grade: 'رابع ابتدائي',  startW: 'السادس',     endW: 'التاسع' },
+      { teacher: 'رائد ناصر محمد حديب',      track: 'الحصة الرسمية', program: 'مهارات طموحة',                         field: 'المواطنة والحياة',   periods: 6,  grade: 'رابع ابتدائي',  startW: 'العاشر',     endW: 'الثالث عشر' },
+      { teacher: 'رائد ناصر محمد حديب',      track: 'الحصة الرسمية', program: 'الإسعافات الأولية',                    field: 'الرياضة والصحة',    periods: 4,  grade: 'رابع ابتدائي',  startW: 'الرابع عشر', endW: 'الخامس عشر' },
+
+      { teacher: 'حسين عامر احمد الشهري',     track: 'الحصة الرسمية', program: 'الخط العربي',                          field: 'الثقافة والفنون',   periods: 4,  grade: 'خامس ابتدائي',  startW: 'الثاني',     endW: 'الرابع' },
+      { teacher: 'حسين عامر احمد الشهري',     track: 'الحصة الرسمية', program: 'الخط العربي',                          field: 'الثقافة والفنون',   periods: 4,  grade: 'سادس ابتدائي',  startW: 'الثاني',     endW: 'الرابع' },
+      { teacher: 'حسين عامر احمد الشهري',     track: 'الحصة الرسمية', program: 'السيرة النبوية',                        field: 'المواطنة والحياة',   periods: 4,  grade: 'خامس ابتدائي',  startW: 'السادس',     endW: 'الثامن' },
+      { teacher: 'حسين عامر احمد الشهري',     track: 'الحصة الرسمية', program: 'السيرة النبوية',                        field: 'المواطنة والحياة',   periods: 4,  grade: 'سادس ابتدائي',  startW: 'السادس',     endW: 'الثامن' },
+      { teacher: 'حسين عامر احمد الشهري',     track: 'الحصة الرسمية', program: 'الأزياء السعودية',                     field: 'الثقافة والفنون',   periods: 4,  grade: 'خامس ابتدائي',  startW: 'التاسع',     endW: 'العاشر' },
+      { teacher: 'حسين عامر احمد الشهري',     track: 'الحصة الرسمية', program: 'الأزياء السعودية',                     field: 'الثقافة والفنون',   periods: 4,  grade: 'سادس ابتدائي',  startW: 'التاسع',     endW: 'العاشر' },
+      { teacher: 'حسين عامر احمد الشهري',     track: 'الحصة الرسمية', program: 'مهارات طموحة',                         field: 'المواطنة والحياة',   periods: 6,  grade: 'خامس ابتدائي',  startW: 'الحادي عشر', endW: 'الثالث عشر' },
+      { teacher: 'حسين عامر احمد الشهري',     track: 'الحصة الرسمية', program: 'مهارات طموحة',                         field: 'المواطنة والحياة',   periods: 6,  grade: 'سادس ابتدائي',  startW: 'الحادي عشر', endW: 'الثالث عشر' },
+
+      { teacher: 'علي احمد علي عسيري',       track: 'الحصة الرسمية', program: 'السيرة النبوية',                        field: 'المواطنة والحياة',   periods: 8,  grade: 'أول متوسط',    startW: 'الثاني',     endW: 'التاسع' },
+      { teacher: 'علي احمد علي عسيري',       track: 'الحصة الرسمية', program: 'صناع التغيير',                         field: 'المواطنة والحياة',   periods: 3,  grade: 'أول متوسط',    startW: 'العاشر',     endW: 'الثالث عشر' },
+
+      { teacher: 'حسن محمد جابر عسيري',      track: 'الحصة الرسمية', program: 'الرياضات الذهنية',                     field: 'الرياضة والصحة',    periods: 8,  grade: 'ثاني متوسط',   startW: 'الثاني',     endW: 'التاسع' },
+      { teacher: 'حسن محمد جابر عسيري',      track: 'الحصة الرسمية', program: 'منافسة المهارات الرياضية الجماعية',    field: 'الرياضة والصحة',    periods: 8,  grade: 'ثاني متوسط',   startW: 'العاشر',     endW: 'السابع عشر' },
+
+      { teacher: 'علي عماش محمد عسيري',      track: 'الحصة الرسمية', program: 'الكتابة الإبداعية والأدبية',           field: 'الثقافة والفنون',   periods: 8,  grade: 'ثالث متوسط',   startW: 'الثاني',     endW: 'التاسع' },
+      { teacher: 'علي عماش محمد عسيري',      track: 'الحصة الرسمية', program: 'السيرة النبوية',                        field: 'المواطنة والحياة',   periods: 8,  grade: 'ثالث متوسط',   startW: 'العاشر',     endW: 'السابع عشر' },
+
+      // نسبة 10%
+      { teacher: 'أحمد ماطر حسن عسيري',      track: 'نسبة 10%',      program: 'النسك',                                field: 'المواطنة والحياة',   periods: 4,  grade: 'خامس وسادس ابتدائي', startW: 'الأول', endW: 'الرابع' },
+      { teacher: 'رائد ناصر محمد حديب',      track: 'نسبة 10%',      program: 'النسك',                                field: 'المواطنة والحياة',   periods: 4,  grade: 'رابع ابتدائي',       startW: 'الأول', endW: 'الرابع' },
+
+      { teacher: 'محمد سعيد ابن محمد العمري', track: 'نسبة 10%',     program: 'الخط العربي',                          field: 'الثقافة والفنون',   periods: 4,  grade: 'رابع ابتدائي',       startW: 'الرابع', endW: 'السابع' },
+      { teacher: 'حسين عامر احمد الشهري',     track: 'نسبة 10%',     program: 'الخط العربي',                          field: 'الثقافة والفنون',   periods: 4,  grade: 'خامس وسادس ابتدائي', startW: 'الرابع', endW: 'السابع' },
+
+      { teacher: 'علي عبدالله ناصر آل مانع', track: 'نسبة 10%',     program: 'السيرة النبوية',                        field: 'المواطنة والحياة',   periods: 4,  grade: 'الرابع والسادس الابتدائي', startW: 'الثامن', endW: 'الحادي عشر' },
+
+      { teacher: 'حسن بن محمد بن احمد زاهر', track: 'نسبة 10%',     program: 'صحتي في بيئتي',                        field: 'الرياضة والصحة',    periods: 3,  grade: 'المرحلة الابتدائية', startW: 'الخامس عشر', endW: 'السابع عشر' },
+      { teacher: 'عيسى حسن الأسلمي',         track: 'نسبة 10%',     program: 'صحتي في بيئتي',                        field: 'الرياضة والصحة',    periods: 3,  grade: 'المرحلة الابتدائية', startW: 'الخامس عشر', endW: 'السابع عشر' },
+
+      { teacher: 'عبد الله ملفي موسى عسيري', track: 'نسبة 10%',     program: 'كنوز الصغار',                          field: 'العلوم والتقنية',   periods: 2,  grade: 'رابع - خامس - سادس', startW: 'السادس', endW: 'السابع' },
+      { teacher: 'حسن محمد جابر عسيري',      track: 'نسبة 10%',     program: 'صافرة واصطفاف',                        field: 'النشاط الكشفي',     periods: 2,  grade: 'رابع - خامس - سادس', startW: 'الثاني عشر', endW: 'الثالث عشر' },
+      { teacher: 'أحمد سعيد أحمد الحيدي',     track: 'نسبة 10%',     program: 'اللياقة والصحية البدنية',              field: 'الرياضة والصحة',    periods: 2,  grade: 'رابع - خامس - سادس', startW: 'العاشر', endW: 'الحادي عشر' },
+      { teacher: 'أحمد سعيد أحمد الحيدي',     track: 'نسبة 10%',     program: 'الأمن السيبراني',                       field: 'العلوم والتقنية',   periods: 6,  grade: 'المرحلة المتوسطة',   startW: 'العاشر', endW: 'الرابع عشر' },
+
+      { teacher: 'أحمد بن علي بن مجلي الرزيني', track: 'نسبة 10%',  program: 'نموذج الأمم المتحدة',                  field: 'المواطنة والحياة',   periods: 6,  grade: 'الثاني والثالث المتوسط', startW: 'الأول', endW: 'السادس' },
+      { teacher: 'علي احمد علي عسيري',       track: 'نسبة 10%',     program: 'نموذج الأمم المتحدة',                  field: 'المواطنة والحياة',   periods: 6,  grade: 'الأول المتوسط',      startW: 'الأول', endW: 'السادس' },
+
+      { teacher: 'ابراهيم علي جمعان عسيري',  track: 'نسبة 10%',     program: 'الفنون البصرية والتشكيلية',            field: 'الثقافة والفنون',   periods: 6,  grade: 'الأول والثاني المتوسط', startW: 'السابع', endW: 'الثاني عشر' },
+      { teacher: 'علي عماش محمد عسيري',      track: 'نسبة 10%',     program: 'الفنون البصرية والتشكيلية',            field: 'الثقافة والفنون',   periods: 6,  grade: 'الثالث المتوسط',     startW: 'السابع', endW: 'الثاني عشر' },
+
+      { teacher: 'زائد محمد أحمد عسيري',     track: 'نسبة 10%',     program: 'الفن التراثي المعاصر',                 field: 'الثقافة والفنون',   periods: 5,  grade: 'المرحلة المتوسطة',   startW: 'الثاني عشر', endW: 'السادس عشر' },
+
+      { teacher: 'علي عماش محمد عسيري',      track: 'نسبة 10%',     program: 'مهاراتي الكشفية من الاستعداد إلى الانجاز', field: 'النشاط الكشفي', periods: 4, grade: 'المرحلة المتوسطة', startW: 'الخامس عشر', endW: 'السابع عشر' },
+      { teacher: 'ابراهيم علي جمعان عسيري',  track: 'نسبة 10%',     program: 'مهاراتي الكشفية من الاستعداد إلى الانجاز', field: 'النشاط الكشفي', periods: 4, grade: 'المرحلة المتوسطة', startW: 'الخامس عشر', endW: 'السابع عشر' }
+    ];
+
+    const MADRASATI_OPTIONS = ['بنك الإثراءات', 'التطوير الذاتي', 'قيمنا الغالية', 'نادي القراءة'];
+    const STORAGE_KEY = 'thakafa_activity_card_drafts_v1';
+    const GRADE_COUNTS = {
+      'رابع': 9,
+      'خامس': 8,
+      'سادس': 10,
+      'أول متوسط': 19,
+      'الأول المتوسط': 19,
+      'ثاني متوسط': 18,
+      'الثاني المتوسط': 18,
+      'ثالث متوسط': 22,
+      'الثالث المتوسط': 22
+    };
+
+    function getStudentCountByGrade(gradeStr) {
+      const g = (gradeStr || '').trim();
+      if (!g) return '';
+      if (g.includes('المرحلة الابتدائية') || (g.includes('رابع') && g.includes('خامس') && g.includes('سادس'))) return 9 + 8 + 10;
+      if (g.includes('المرحلة المتوسطة')) return 19 + 18 + 22;
+      let total = 0;
+      if (g.includes('رابع') || g.includes('الرابع')) total += 9;
+      if (g.includes('خامس') || g.includes('الخامس')) total += 8;
+      if (g.includes('سادس') || g.includes('السادس')) total += 10;
+      if (g.includes('أول متوسط') || g.includes('الأول') && g.includes('متوسط')) total += 19;
+      if (g.includes('ثاني متوسط') || g.includes('الثاني') && g.includes('متوسط')) total += 18;
+      if (g.includes('ثالث متوسط') || g.includes('الثالث') && g.includes('متوسط')) total += 22;
+      return total > 0 ? total : '';
+    }
+
+    let evidenceImages = []; // Array of { dataUrl, name }
+    let customTeacherSigUrl = '';
+
+    // Helpers
+    const $ = (id) => document.getElementById(id);
+
+    function toArabicDigits(str) {
+      if (!str) return '';
+      const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      return String(str).replace(/[0-9]/g, (d) => map[Number(d)]);
+    }
+
+    function formatValue(val) {
+      const text = (val ?? '').toString().trim();
+      if (!text) return '—';
+      return $('arabic-digits-toggle').checked ? toArabicDigits(text) : text;
+    }
+
+    // Populate Teacher Select
+    function initTeachers() {
+      const sel = $('teacher-select');
+      TEACHERS.forEach((t) => {
+        const opt = document.createElement('option');
+        opt.value = t.name;
+        opt.textContent = t.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    // Populate Programs for Selected Teacher
+    function onTeacherChange() {
+      const teacherName = $('teacher-select').value;
+      const teacherObj = TEACHERS.find((t) => t.name === teacherName);
+      const progSel = $('program-select');
+      progSel.innerHTML = '';
+
+      const matches = PLAN_PROGRAMS.filter((p) => p.teacher === teacherName);
+      if (matches.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'لا توجد برامج مسندة في الخطة (يمكنك التعبئة يدوياً)';
+        progSel.appendChild(opt);
+      } else {
+        matches.forEach((m, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = `${m.program} — ${m.grade} (${m.track})`;
+          progSel.appendChild(opt);
+        });
+        applyProgramRecord(matches[0]);
+      }
+
+      // Auto-fill teacher name & signature
+      $('executed-by').value = teacherName;
+      $('sig-teacher-name').value = teacherName;
+      customTeacherSigUrl = '';
+      $('custom-sig-fallback').style.display = teacherObj && !teacherObj.sig ? 'block' : 'none';
+      updatePreview();
+    }
+
+    function applyProgramRecord(rec) {
+      if (!rec) return;
+      $('program-name').value = rec.program;
+      $('activity-field').value = rec.field;
+      $('periods-count').value = String(rec.periods);
+      $('semester').value = 'الفصل الدراسي الأول';
+      $('grade-class').value = rec.grade;
+      const autoCount = getStudentCountByGrade(rec.grade);
+      if (autoCount !== '') $('participants-count').value = String(autoCount);
+      $('start-day').value = 'الأحد';
+      $('start-week').value = rec.startW;
+      $('start-date').value = WEEK_DATES[rec.startW]?.start || '';
+      $('end-day').value = 'الخميس';
+      $('end-week').value = rec.endW;
+      $('end-date').value = WEEK_DATES[rec.endW]?.end || '';
+      updatePreview();
+    }
+
+    function onProgramSelectChange() {
+      const teacherName = $('teacher-select').value;
+      const matches = PLAN_PROGRAMS.filter((p) => p.teacher === teacherName);
+      const idx = Number($('program-select').value);
+      if (matches[idx]) applyProgramRecord(matches[idx]);
+    }
+
+    // Live Preview Sync
+    function updatePreview() {
+      $('pv-title').textContent = formatValue($('report-title').value);
+      $('pv-program-name').textContent = formatValue($('program-name').value);
+      $('pv-activity-field').textContent = formatValue($('activity-field').value);
+      $('pv-periods-count').textContent = formatValue($('periods-count').value);
+      $('pv-semester').textContent = formatValue($('semester').value);
+      $('pv-grade-class').textContent = formatValue($('grade-class').value);
+      $('pv-executed-by').textContent = formatValue($('executed-by').value);
+
+      $('pv-start-day').textContent = formatValue($('start-day').value);
+      $('pv-start-week').textContent = formatValue($('start-week').value);
+      $('pv-start-date').textContent = formatValue($('start-date').value);
+
+      $('pv-end-day').textContent = formatValue($('end-day').value);
+      $('pv-end-week').textContent = formatValue($('end-week').value);
+      $('pv-end-date').textContent = formatValue($('end-date').value);
+
+      $('pv-participants-count').textContent = formatValue($('participants-count').value);
+      $('pv-special-needs-count').textContent = formatValue($('special-needs-count').value);
+      $('pv-parents-count').textContent = formatValue($('parents-count').value);
+      $('pv-partnerships-count').textContent = formatValue($('partnerships-count').value);
+      $('pv-partnerships-names').textContent = formatValue($('partnerships-names').value);
+      $('pv-notes').textContent = formatValue($('notes').value);
+
+      // Madrasati Icons
+      const checkedIcons = new Set(
+        Array.from(document.querySelectorAll('input[name="madrasatiIcon"]:checked')).map((el) => el.value)
+      );
+      const listEl = $('pv-madrasati-list');
+      listEl.innerHTML = '';
+      MADRASATI_OPTIONS.forEach((opt) => {
+        const li = document.createElement('li');
+        li.textContent = `${checkedIcons.has(opt) ? '●' : '○'} ${opt}`;
+        listEl.appendChild(li);
+      });
+
+      // Signatures & Stamp
+      const endDateFormatted = formatValue($('end-date').value);
+      const showDigital = $('include-digital-sigs').checked;
+      const showStamp = $('include-stamp').checked;
+
+      const tName = $('sig-teacher-name').value.trim();
+      const lName = $('sig-leader-name').value.trim();
+      const mName = $('sig-manager-name').value.trim();
+
+      $('pv-sig-teacher-box').classList.toggle('hidden-sig', !tName);
+      $('pv-sig-leader-box').classList.toggle('hidden-sig', !lName);
+      $('pv-sig-manager-box').classList.toggle('hidden-sig', !mName);
+
+      $('pv-sig-teacher-name').textContent = formatValue(tName);
+      $('pv-sig-leader-name').textContent = formatValue(lName);
+      $('pv-sig-manager-name').textContent = formatValue(mName);
+
+      $('pv-sig-teacher-date').textContent = endDateFormatted;
+      $('pv-sig-leader-date').textContent = endDateFormatted;
+      $('pv-sig-manager-date').textContent = endDateFormatted;
+
+      const selectedTeacher = TEACHERS.find((t) => t.name === $('teacher-select').value);
+      const tSigSrc = customTeacherSigUrl || (selectedTeacher ? selectedTeacher.sig : '');
+      const tImg = $('pv-sig-teacher-img');
+      if (showDigital && tSigSrc) {
+        tImg.src = tSigSrc;
+        tImg.style.display = 'block';
+      } else {
+        tImg.style.display = 'none';
+      }
+
+      $('pv-sig-leader-img').style.display = showDigital ? 'block' : 'none';
+      $('pv-sig-manager-img').style.display = showDigital ? 'block' : 'none';
+      $('pv-stamp-img').style.display = showStamp ? 'block' : 'none';
+
+      // Page 2 Evidence
+      $('pv-ev-program').textContent = formatValue($('program-name').value);
+      $('pv-ev-teacher').textContent = formatValue($('executed-by').value);
+      $('pv-ev-grade').textContent = formatValue($('grade-class').value);
+      renderEvidencePreview();
+    }
+
+    // Image Compression & Evidence Handling (max 3 images)
+    function compressImage(file, maxWidth = 1280, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleEvidenceFiles(files) {
+      const availableSlots = 3 - evidenceImages.length;
+      if (availableSlots <= 0) {
+        alert('الحد الأقصى للشواهد هو ٣ صور.');
+        return;
+      }
+      const chosen = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, availableSlots);
+      for (const file of chosen) {
+        try {
+          const dataUrl = await compressImage(file);
+          evidenceImages.push({ dataUrl, name: file.name });
+        } catch {
+          // Ignore unreadable image
+        }
+      }
+      renderEvidenceThumbs();
+      renderEvidencePreview();
+    }
+
+    function renderEvidenceThumbs() {
+      $('evidence-count-badge').textContent = `${toArabicDigits(evidenceImages.length)} / ٣`;
+      const container = $('evidence-thumbs');
+      container.innerHTML = '';
+      evidenceImages.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+        card.innerHTML = `
+          <img src="${item.dataUrl}" alt="شاهد ${idx + 1}">
+          <button type="button" class="thumb-remove" aria-label="حذف الشاهد ${idx + 1}">×</button>
+          <div class="thumb-caption">شاهد ${toArabicDigits(idx + 1)}</div>
+        `;
+        card.querySelector('.thumb-remove').addEventListener('click', () => {
+          evidenceImages.splice(idx, 1);
+          renderEvidenceThumbs();
+          renderEvidencePreview();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderEvidencePreview() {
+      const page2 = $('sheet-page-2');
+      const grid = $('pv-evidence-grid');
+      if (evidenceImages.length === 0) {
+        page2.style.display = 'none';
+        grid.innerHTML = '';
+        return;
+      }
+      page2.style.display = 'flex';
+      grid.className = `evidence-grid count-${evidenceImages.length}`;
+      grid.innerHTML = '';
+      evidenceImages.forEach((item, idx) => {
+        const box = document.createElement('div');
+        box.className = 'evidence-item';
+        box.innerHTML = `
+          <img src="${item.dataUrl}" alt="شاهد تنفيذ ${idx + 1}">
+          <div class="evidence-label">شاهد تنفيذ (${toArabicDigits(idx + 1)})</div>
+        `;
+        grid.appendChild(box);
+      });
+    }
+
+    // LocalStorage Drafts (up to 10)
+    function loadDrafts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveDrafts(drafts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts));
+      refreshDraftDropdown();
+    }
+
+    function refreshDraftDropdown() {
+      const drafts = loadDrafts();
+      const dd = $('saved-reports-dropdown');
+      const prev = dd.value;
+      dd.innerHTML = '<option value="">-- اختر مسودة محفوظة --</option>';
+      drafts.forEach((d, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = d.label;
+        dd.appendChild(opt);
+      });
+      if (prev && drafts[Number(prev)]) dd.value = prev;
+      $('saved-count').textContent = `${toArabicDigits(drafts.length)} / ١٠`;
+      $('btn-delete-draft').disabled = dd.value === '';
+    }
+
+    function getFormState() {
+      return {
+        teacherSelect: $('teacher-select').value,
+        programName: $('program-name').value,
+        activityField: $('activity-field').value,
+        periodsCount: $('periods-count').value,
+        semester: $('semester').value,
+        gradeClass: $('grade-class').value,
+        executedBy: $('executed-by').value,
+        startDay: $('start-day').value,
+        startWeek: $('start-week').value,
+        startDate: $('start-date').value,
+        endDay: $('end-day').value,
+        endWeek: $('end-week').value,
+        endDate: $('end-date').value,
+        participantsCount: $('participants-count').value,
+        specialNeedsCount: $('special-needs-count').value,
+        parentsCount: $('parents-count').value,
+        partnershipsCount: $('partnerships-count').value,
+        partnershipsNames: $('partnerships-names').value,
+        notes: $('notes').value,
+        sigTeacherName: $('sig-teacher-name').value,
+        sigLeaderName: $('sig-leader-name').value,
+        sigManagerName: $('sig-manager-name').value,
+        reportTitle: $('report-title').value,
+        madrasati: Array.from(document.querySelectorAll('input[name="madrasatiIcon"]:checked')).map((c) => c.value),
+        theme: document.body.dataset.theme,
+        inkSaver: $('ink-saver-toggle').checked,
+        arabicDigits: $('arabic-digits-toggle').checked
+      };
+    }
+
+    function applyFormState(s) {
+      if (!s) return;
+      $('teacher-select').value = s.teacherSelect || '';
+      $('report-title').value = s.reportTitle || 'بطاقة تنفيذ برنامج نشاط طلابي*';
+      $('program-name').value = s.programName || '';
+      $('activity-field').value = s.activityField || '';
+      $('periods-count').value = s.periodsCount || '';
+      $('semester').value = s.semester || 'الفصل الدراسي الأول';
+      $('grade-class').value = s.gradeClass || '';
+      $('executed-by').value = s.executedBy || '';
+      $('start-day').value = s.startDay || 'الأحد';
+      $('start-week').value = s.startWeek || '';
+      $('start-date').value = s.startDate || '';
+      $('end-day').value = s.endDay || 'الخميس';
+      $('end-week').value = s.endWeek || '';
+      $('end-date').value = s.endDate || '';
+      $('participants-count').value = s.participantsCount || '';
+      $('special-needs-count').value = s.specialNeedsCount || '0';
+      $('parents-count').value = s.parentsCount || '0';
+      $('partnerships-count').value = s.partnershipsCount || '0';
+      $('partnerships-names').value = s.partnershipsNames || 'لا يوجد';
+      $('notes').value = s.notes || '';
+      $('sig-teacher-name').value = s.sigTeacherName || '';
+      $('sig-leader-name').value = s.sigLeaderName || 'علي يحيى هادي آل جبريل';
+      $('sig-manager-name').value = s.sigManagerName || 'يحيى علي آل دحان';
+
+      const iconSet = new Set(s.madrasati || []);
+      document.querySelectorAll('input[name="madrasatiIcon"]').forEach((c) => {
+        c.checked = iconSet.has(c.value);
+      });
+
+      setTheme(s.theme || 'original');
+      $('ink-saver-toggle').checked = Boolean(s.inkSaver);
+      document.body.dataset.inkSaver = String(Boolean(s.inkSaver));
+      $('arabic-digits-toggle').checked = s.arabicDigits !== false;
+      updatePreview();
+    }
+
+    function setTheme(theme) {
+      document.body.dataset.theme = theme;
+      document.querySelectorAll('.theme-pill').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.themeChoice === theme));
+      });
+    }
+
+    function resetDefaults() {
+      $('card-form').reset();
+      evidenceImages = [];
+      customTeacherSigUrl = '';
+      $('custom-sig-fallback').style.display = 'none';
+      $('program-select').innerHTML = '<option value="">-- اختر المعلم أولاً لعرض برامجه --</option>';
+      setTheme('original');
+      document.body.dataset.inkSaver = 'false';
+      renderEvidenceThumbs();
+      updatePreview();
+    }
+
+    // Accessible ARIA Sync for Select / Required Inputs (modern-web-guidance)
+    function initAriaValidation() {
+      const form = $('card-form');
+      const syncField = (el) => {
+        if (!el.matches?.('input, select, textarea')) return;
+        const invalid = el.matches(':user-invalid') || el.classList.contains('user-invalid-fallback');
+        el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        const errId = el.dataset.error;
+        if (errId) {
+          if (invalid) el.setAttribute('aria-describedby', errId);
+          else el.removeAttribute('aria-describedby');
+        }
+      };
+
+      form.querySelectorAll('input, select, textarea').forEach(syncField);
+      form.addEventListener('blur', (e) => syncField(e.target), true);
+      form.addEventListener('change', (e) => syncField(e.target), true);
+      form.addEventListener('input', (e) => syncField(e.target));
+    }
+
+    // Event Bindings
+    document.addEventListener('DOMContentLoaded', () => {
+      initTeachers();
+      refreshDraftDropdown();
+      initAriaValidation();
+      updatePreview();
+
+      $('teacher-select').addEventListener('change', onTeacherChange);
+      $('program-select').addEventListener('change', onProgramSelectChange);
+
+      $('card-form').addEventListener('input', updatePreview);
+      $('card-form').addEventListener('change', updatePreview);
+
+      document.querySelectorAll('.theme-pill').forEach((btn) => {
+        btn.addEventListener('click', () => setTheme(btn.dataset.themeChoice));
+      });
+
+      $('ink-saver-toggle').addEventListener('change', (e) => {
+        document.body.dataset.inkSaver = String(e.target.checked);
+      });
+
+      // Evidence Picker & Drag/Drop
+      $('btn-pick-evidence').addEventListener('click', () => $('evidence-input').click());
+      $('evidence-input').addEventListener('change', (e) => {
+        handleEvidenceFiles(e.target.files);
+        e.target.value = '';
+      });
+
+      const zone = $('upload-zone');
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        handleEvidenceFiles(e.dataTransfer.files);
+      });
+
+      // Custom signature fallback upload
+      $('custom-teacher-sig-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        customTeacherSigUrl = await compressImage(file, 500, 0.9);
+        updatePreview();
+      });
+
+      // Drafts
+      $('btn-save-draft').addEventListener('click', () => {
+        const drafts = loadDrafts();
+        if (drafts.length >= 10) {
+          alert('وصلت للحد الأقصى (١٠ مسودات). احذف مسودة قديمة أولاً.');
+          return;
+        }
+        const defaultName = `${$('program-name').value || 'بطاقة'} - ${$('executed-by').value || 'معلم'}`;
+        const label = prompt('أدخل اسماً للمسودة:', defaultName);
+        if (!label) return;
+        drafts.push({ label: label.trim(), state: getFormState() });
+        saveDrafts(drafts);
+      });
+
+      $('saved-reports-dropdown').addEventListener('change', (e) => {
+        const idx = e.target.value;
+        $('btn-delete-draft').disabled = idx === '';
+        if (idx === '') return;
+        const drafts = loadDrafts();
+        if (drafts[Number(idx)]) applyFormState(drafts[Number(idx)].state);
+      });
+
+      $('btn-delete-draft').addEventListener('click', () => {
+        const idx = $('saved-reports-dropdown').value;
+        if (idx === '') return;
+        const drafts = loadDrafts();
+        drafts.splice(Number(idx), 1);
+        saveDrafts(drafts);
+      });
+
+      // Print / Submit
+      const triggerPrint = () => {
+        const form = $('card-form');
+        if (!form.checkValidity()) {
+          const firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid) {
+            firstInvalid.classList.add('user-invalid-fallback');
+            firstInvalid.setAttribute('aria-invalid', 'true');
+            firstInvalid.focus();
+          }
+          return;
+        }
+        window.print();
+      };
+
+      $('card-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        triggerPrint();
+      });
+      $('btn-print-top').addEventListener('click', triggerPrint);
+      $('btn-print-preview').addEventListener('click', triggerPrint);
+      $('btn-reset-top').addEventListener('click', resetDefaults);
+      $('btn-reset-bottom').addEventListener('click', resetDefaults);
+    });
+  </script>
+</body>
+</html>
