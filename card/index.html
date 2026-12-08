@@ -675,17 +675,6 @@
       object-fit: contain;
     }
 
-    .stamp-overlay {
-      position: absolute;
-      left: -18px;
-      top: -12px;
-      width: 58px;
-      height: 58px;
-      object-fit: contain;
-      opacity: 0.86;
-      pointer-events: none;
-    }
-
     .sig-name {
       font-weight: 700;
     }
@@ -1084,23 +1073,19 @@
           </div>
         </div>
 
-        <!-- Signatures & Stamp -->
+        <!-- Signatures -->
         <div class="form-card">
           <div class="form-card-header">
             <h2 class="form-card-title">
               <span class="icon-badge" aria-hidden="true">✍️</span>
-              التوقيعات والختم المدرسي
+              التوقيعات
             </h2>
           </div>
 
           <div class="switch-row" style="margin-block-end: 0.75rem;">
             <label for="include-digital-sigs">
               <input type="checkbox" id="include-digital-sigs" checked>
-              <span>إدراج التوقيعات الرقمية وختم المدرسة تلقائياً</span>
-            </label>
-            <label for="include-stamp">
-              <input type="checkbox" id="include-stamp">
-              <span>إظهار ختم المدرسة</span>
+              <span>إدراج التوقيعات الرقمية تلقائياً</span>
             </label>
           </div>
 
@@ -1278,7 +1263,6 @@
                 <div class="sig-role">مدير المدرسة</div>
                 <div class="sig-img-wrap">
                   <img src="assets/sig_manager.png" id="pv-sig-manager-img" class="sig-img" alt="توقيع مدير المدرسة">
-                  <img src="assets/school_stamp.png" id="pv-stamp-img" class="stamp-overlay" alt="ختم المدرسة">
                 </div>
                 <div class="sig-name" id="pv-sig-manager-name">يحيى علي آل دحان</div>
                 <div class="sig-date" id="pv-sig-manager-date">٠٦ / ٠٤ / ١٤٤٨هـ</div>
@@ -1561,10 +1545,9 @@
         listEl.appendChild(li);
       });
 
-      // Signatures & Stamp
+      // Signatures
       const endDateFormatted = formatValue($('end-date').value);
       const showDigital = $('include-digital-sigs').checked;
-      const showStamp = $('include-stamp').checked;
 
       const tName = $('sig-teacher-name').value.trim();
       const lName = $('sig-leader-name').value.trim();
@@ -1594,7 +1577,6 @@
 
       $('pv-sig-leader-img').style.display = showDigital ? 'block' : 'none';
       $('pv-sig-manager-img').style.display = showDigital ? 'block' : 'none';
-      $('pv-stamp-img').style.display = showStamp ? 'block' : 'none';
 
       // Page 2 Evidence
       $('pv-ev-program').textContent = formatValue($('program-name').value);
