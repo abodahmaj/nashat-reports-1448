@@ -1888,7 +1888,22 @@
         saveDrafts(drafts);
       });
 
-      // Print / Submit
+      // Print / Submit with dynamic filename (ProgramName-TeacherName)
+      const ORIGINAL_TITLE = document.title;
+      const getPrintFilename = () => {
+        const prog = ($('program-name').value || '').trim();
+        const teacher = ($('executed-by').value || $('teacher-select').value || '').trim();
+        const raw = [prog, teacher].filter(Boolean).join('-') || ORIGINAL_TITLE;
+        return raw.replace(/[\\/:*?"<>|]/g, '-');
+      };
+
+      window.addEventListener('beforeprint', () => {
+        document.title = getPrintFilename();
+      });
+      window.addEventListener('afterprint', () => {
+        document.title = ORIGINAL_TITLE;
+      });
+
       const triggerPrint = () => {
         const form = $('card-form');
         if (!form.checkValidity()) {
@@ -1900,7 +1915,9 @@
           }
           return;
         }
+        document.title = getPrintFilename();
         window.print();
+        setTimeout(() => { document.title = ORIGINAL_TITLE; }, 1000);
       };
 
       $('card-form').addEventListener('submit', (e) => {
